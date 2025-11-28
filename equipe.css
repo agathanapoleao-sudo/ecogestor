@@ -1,0 +1,377 @@
+:root {
+    --color-primary: #38b488; /* Verde principal para botões e links ativos */
+    --color-secondary: #008080; /* Azul-petróleo para o gradiente da navbar */
+    --color-gradient-start: #38b488; /* Verde claro */
+    --color-gradient-end: #008080; /* Verde escuro */
+    --color-text-dark: #333;
+    --color-text-light: #fff;
+    --color-background: #f8f8f8;
+    --color-card-background: #fff;
+    --color-border: #ccc;
+}
+
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: var(--color-background-light);
+    min-height: 100vh;
+}
+
+/* ----------------------------------- */
+/* 1. NAVEGAÇÃO (CABECALHO) */
+/* ----------------------------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background-image: linear-gradient(to right, var(--color-gradient-start), var(--color-gradient-end));
+    color: var(--color-white);
+    height: 70px; /* Altura fixa como na imagem */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    color: var(--color-text-light);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.logo img {
+    width: 30px;
+    height: 30px;
+    margin-right: 8px;
+    /* Ajuste para logo com bordas arredondadas/fundo transparente */
+    background-color: var(--color-text-light); 
+    border-radius: 50%;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    flex-grow: 1; /* Permite que ocupe o espaço central */
+    margin-left: 50px; /* Espaço após o logo */
+}
+
+.nav-item {
+    color: var(--color-text-light);
+    text-decoration: none;
+    padding: 5px 15px;
+    font-weight: 500;
+    transition: color 0.3s;
+    border-bottom: 2px solid transparent; /* Para o efeito de sublinhado */
+}
+
+.nav-item:hover {
+    color: #e0e0e0;
+}
+
+.nav-item.active {
+    color: var(--color-text-light);
+    border-bottom: 2px solid var(--color-text-light); /* Sublinhado na página ativa */
+}
+
+.auth-buttons a {
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-left: 10px;
+    transition: background-color 0.3s;
+}
+
+.btn-login {
+    background-color: transparent;
+    border: 1px solid var(--color-text-light);
+    color: var(--color-text-light);
+}
+
+
+.btn-login:hover {
+    opacity: 0.8;
+}
+
+/* ----------------------------------- */
+/* 2. CONTEÚDO PRINCIPAL (EQUIPE) */
+/* ----------------------------------- */
+.team-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden; /* Para garantir que o mascote não cause scroll desnecessário */
+
+}
+
+/* Seção Hero (Título e Subtítulo) */
+.hero-section {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.hero-section h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.highlight {
+    color: var(--color-primary-green);
+}
+
+.hero-section p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #333;
+    font-size: 1.1em;
+}
+
+/* Estrutura de Conteúdo */
+.content-section {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr; /* Distribui o espaço entre membros e valores */
+    gap: 30px;
+}
+
+.team-members {
+    display: flex;
+    gap: 20px;
+}
+
+/* Card do Membro da Equipe */
+.member-card {
+  
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    text-align: center;
+    width: 50%;
+    
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Garante que o contêiner da imagem é quadrado */
+    margin-bottom: 15px;
+}
+
+.member-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+    filter: brightness(0.95); /* Deixa a imagem um pouco mais escura/cinza */
+}
+
+
+.name-tag {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-purple-accent);
+    color: var(--color-white);
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-weight: bold;
+    z-index: 2;
+    white-space: nowrap;
+}
+
+.member-card h2 {
+    font-size: 1.5em;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.role {
+    display: block;
+    color: var(--color-text-light);
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: var(--color-primary-green);
+}
+
+.role-programmer {
+    color: var(--color-secondary-blue); /* Cor para Programadora/Agatha */
+}
+
+.member-card p {
+    font-size: 0.95em;
+    color:#333;
+}
+
+/* Conteúdo da Direita (Valores e Missão) */
+.right-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Valores (Sustentabilidade, Inovação, Comunidade) */
+.values-container {
+    background-color: var(--color-white);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.value-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    
+}
+
+.icon-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.icon-sustainability {
+    background-color: #e6f7ef;
+    color: var(--color-primary-green);
+}
+
+.icon-innovation {
+    background-color: #fff4e5;
+    color: #f7b24e; /* Amarelo/Laranja */
+}
+
+.icon-community {
+    background-color: #e5f4ff;
+    color: #4eb2f7; /* Azul Claro */
+}
+
+.value-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    display: block;
+    margin-bottom: 3px;
+    color: var(--color-text-dark);
+}
+
+.value-item p {
+    font-size: 0.9em;
+    color:#333;
+}
+
+/* Card da Missão (Junte-se à nós) */
+.mission-card {
+    background-color: var(--color-white);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+    position: relative;
+    z-index: 10; /* Para ficar por cima da ilustração do mascote */
+}
+
+.mission-card h3 {
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.mission-card p {
+    color:#333;
+    margin-bottom: 20px;
+}
+
+
+
+/* Ilustração do Mascote/Folha */
+.mascot-illustration {
+    position: absolute;
+    right: 0px; /* Posição à direita */
+    bottom: -150px; /* Posição mais abaixo */
+    width: 300px; /* Tamanho da ilustração */
+    height: 300px;
+    z-index: 0;
+    /* Certifique-se de que a imagem do mascote seja um PNG transparente */
+}
+
+.mascot-illustration .mascot-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Responsividade (Opcional, mas boa prática) */
+@media (max-width: 900px) {
+    .content-section {
+        grid-template-columns: 1fr;
+    }
+
+    .team-members {
+        flex-direction: column;
+    }
+
+    .member-card {
+        width: 100%;
+    }
+
+    .mascot-illustration {
+        display: none; /* Esconde o mascote em telas pequenas */
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        height: auto;
+    }
+
+    nav a {
+        padding: 10px 10px;
+    }
+
+    .hero-section h1 {
+        font-size: 2em;
+    }
+}
+
+/* --- PLANTAS AZUIS DECORATIVAS --- */
+.plants-decor {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+    background-color: #f5fafc; /* fundo leve pra destacar o desenho */
+    padding: 20px 0;
+}
+
+.plants-img {
+    width: 80%;
+    max-width: 900px;
+    height: auto;
+    opacity: 0.9;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Ajuste pra responsividade */
+@media (max-width: 768px) {
+    .plants-img {
+        width: 95%;
+    }
+}

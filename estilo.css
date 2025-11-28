@@ -1,0 +1,377 @@
+/* Reset e tipografia */
+*{box-sizing:border-box;font-family:'Inter', sans-serif;margin:0;padding:0;}
+body{background:#f0f5f9;color:#111;}
+h1,h2{margin-bottom:10px;}
+small{color:#555;font-size:13px;}
+
+/* Header */
+.logo {
+    display: flex;
+    align-items: center;
+    color: var(--color-text-light);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.logo img {
+    width: 30px;
+    height: 30px;
+    margin-right: 8px;
+    /* Ajuste para logo com bordas arredondadas/fundo transparente */
+    background-color: var(--color-text-light); 
+    border-radius: 50%;
+}
+
+header{display:flex;justify-content:space-between;align-items: center;padding:20px;background:linear-gradient(90deg,#2bbf7b,#145978);color:white;box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+.nav {display:flex; justify-content: center; padding: 10px 40px;background-image: linear-gradient(to right, var(--color-gradient-start), var(--color-gradient-end));color: var(--color-white);height: 70px; /* Altura fixa como na imagem */ color: #fff;}
+.cla.user-infos{align-items: center;}
+/* Container */
+.container{
+    display:flex;
+    border: 1px solid red;
+}
+
+#map
+{
+    display: flex;
+    width: 1000px;
+    height: 600px;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.1);
+    justify-content: center;
+    margin: 0 auto;
+    }
+
+
+/* Cards */
+.card{
+
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #e6eef8;
+    transition:0.3s;
+}
+
+
+.card:hover{box-shadow:0 6px 18px rgba(15,23,42,0.15);}
+.badges{display:flex;gap:6px;flex-wrap:wrap;}
+.badge{padding:6px 10px;border-radius:6px;background:#ffebc1;color:#333;font-size:12px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);transition:0.3s;}
+.badge:hover{transform:scale(1.1);}
+
+/* Buttons */
+
+.btn{background:#2bbf7b;color:white;padding:10px 14px;border:none;border-radius:8px;cursor:pointer;transition:0.3s;font-weight:600;}
+.btn:hover{background:#21a06d;}
+.btn.secondary{background:#ddd;color:#333;}
+.redeem-btn{display:flex;align-items:center;gap:5px;}
+.simulate-btn{margin-top:auto;display:flex;align-items:center;gap:8px;justify-content:center;}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;}
+.modal{background:white;border-radius:10px;padding:20px;width:400px;animation:fadeIn 0.3s;}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.close{background:transparent;border:none;font-weight:bold;cursor:pointer;}
+#pickupForm{display:grid;gap:10px;}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:10px;}
+
+/* Responsividade */
+@media(max-width:920px){.container{grid-template-columns:1fr;}.panel{order:2;}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+#addressInput{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;margin-bottom:5px;}
+.identify-section{margin-top:20px;max-width:1200px;margin-left:auto;margin-right:auto;}
+.identify-section .card{padding:15px;border-radius:10px;border:1px solid #e6eef8;box-shadow:0 6px 20px rgba(0,0,0,0.05);}
+.identify-section input{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;margin-bottom:5px;}
+.card h3{margin-top:10px; font-size:1rem; color:#333;}
+.card div{margin-left:10px; margin-bottom:4px; font-size:0.9rem;}
+.card h3{margin-top:10px; font-size:1rem; color:#333;}
+.card div{margin-left:10px; margin-bottom:4px; font-size:0.9rem;}
+
+/* Sidebar Esquerda (Anúncio) */
+section.left-sidebar {
+    display: flex;
+    justify-content: left;
+    background-color: #ff2222;
+    width: 250px; /* Ajuste a largura para o anúncio */
+    margin-left: 200px;
+    
+}
+
+.ad-container {
+    background-color: var(--color-ad-red);
+    color: white;
+    padding: 15px 10px;
+    border-radius: 5px;
+    min-height: 90vh; /* Para preencher a altura da tela */
+    position: relative;
+    overflow: hidden;
+}
+
+body {
+
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+
+}
+
+section.conteudo {
+
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+
+}
+
+.mapa {
+
+    display: flex;
+    width: 100%;
+    height: 50%;
+    border: 1px solid red;
+
+}
+
+header {
+
+    display: flex;
+
+}
+
+.esquerda {
+
+    display: flex;
+    width: 25%;
+    border: 1px solid red;
+
+}
+
+.meio {
+
+    display: flex;
+    width: 50%;
+    border: 1px solid red;
+    flex-direction: column;
+    justify-content: center;
+
+}
+
+
+.direita {
+
+    display: flex;
+    width: 25%;
+    border: 1px solid red;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+.ad-container h1 { font-size: 2.5em; line-height: 1; }
+.ad-container h2 { font-size: 1.5em; margin-top: 10px; font-style: italic; }
+.ad-image-placeholder {
+    /* Placeholder para a imagem do repórter */
+    background-color: #f0f0f0;
+    min-height: 200px;
+    margin: 15px -10px; /* Tenta simular a imagem se estendendo */
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    flex-grow: 1; /* Permite que ocupe o espaço central */
+    margin-left: 50px; /* Espaço após o logo */
+}
+
+.nav-item {
+    color: var(--color-text-light);
+    text-decoration: none;
+    padding: 5px 15px;
+    font-weight: 500;
+    transition: color 0.3s;
+    border-bottom: 2px solid transparent; /* Para o efeito de sublinhado */
+}
+
+.nav-item:hover {
+    color: #e0e0e0;
+}
+
+.nav-item.active {
+    color: var(--color-text-light);
+    border-bottom: 2px solid var(--color-text-light); /* Sublinhado na página ativa */
+}
+
+.auth-buttons a {
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-left: 10px;
+    transition: background-color 0.3s;
+}
+.btn-login {
+    background-color: transparent;
+    border: 1px solid var(--color-text-light);
+    color: var(--color-text-light);
+}
+
+
+.btn-login:hover {
+    opacity: 0.8;
+}
+
+/* --- Estilos para a Lista de Pontos de Coleta (PEVs) e Modal --- */
+
+.card h2 {
+    /* Estilo para o título "Pontos de Coleta" */
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 10px;
+    /* Adiciona o ícone de Pin (se estiver usando Font Awesome ou similar) */
+    /* Se não estiver usando FA, pode usar um emoji 📍 ou svg */
+}
+
+/* Estilo para cada item da lista (card) */
+.point-item {
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.point-item h4 {
+    /* Nome do ponto (e.g., Urbanova) */
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 3px;
+    color: var(--color-text-dark);
+}
+
+.point-item p {
+    /* Lista de materiais */
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-bottom: 8px;
+}
+
+.point-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-ir, .btn-agendar {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-ir {
+    background-color: var(--color-text-muted); /* Cinza leve, como na imagem */
+    color: var(--color-text-light);
+}
+
+.btn-ir:hover {
+    background-color: #2b8e6a;
+}
+
+.btn-agendar {
+    background-color: var(--color-primary); /* Verde principal */
+    color: var(--color-text-light);
+}
+
+.btn-agendar:hover {
+    background-color: #2b8e6a;
+}
+
+/* --- Estilos do Modal (Pop-up de Agendamento) --- */
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none; /* Inicia oculto */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 400px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.modal-header .close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--color-text-muted);
+}
+
+#pickupForm label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+#pickupForm input, #pickupForm select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.form-actions .btn {
+    padding: 10px 20px;
+}
+
+.form-actions .secondary {
+    background-color: #ffffff;
+    color: var(--color-text-dark);
+}
+
+.form-actions .secondary:hover {
+    background-color: #ddd;
+}

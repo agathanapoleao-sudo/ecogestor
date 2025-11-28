@@ -1,0 +1,297 @@
+:root {
+    --color-primary: #38b488; /* Verde principal para botões e links ativos */
+    --color-secondary: #008080; /* Azul-petróleo para o gradiente da navbar */
+    --color-gradient-start: #38b488; /* Verde claro */
+    --color-gradient-end: #008080; /* Verde escuro */
+    --color-text-dark: #333;
+    --color-text-light: #fff;
+    --color-background: #f8f8f8;
+    --color-card-background: #fff;
+    --color-border: #ccc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: linear-gradient(to right, var(--color-gradient-start), var(--color-gradient-end));
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    color: var(--color-text-light);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.logo img {
+    width: 30px;
+    height: 30px;
+    margin-right: 8px;
+    /* Ajuste para logo com bordas arredondadas/fundo transparente */
+    background-color: var(--color-text-light); 
+    border-radius: 50%;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    flex-grow: 1; /* Permite que ocupe o espaço central */
+    margin-left: 50px; /* Espaço após o logo */
+}
+
+.nav-item {
+    color: var(--color-text-light);
+    text-decoration: none;
+    padding: 5px 15px;
+    font-weight: 500;
+    transition: color 0.3s;
+    border-bottom: 2px solid transparent; /* Para o efeito de sublinhado */
+}
+
+.nav-item:hover {
+    color: #e0e0e0;
+}
+
+.nav-item.active {
+    color: var(--color-text-light);
+    border-bottom: 2px solid var(--color-text-light); /* Sublinhado na página ativa */
+}
+
+.auth-buttons a {
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-left: 10px;
+    transition: background-color 0.3s;
+}
+
+
+
+.btn-login {
+    background-color: transparent;
+    border: 1px solid var(--color-text-light);
+    color: var(--color-text-light);
+}
+
+
+.btn-login:hover {
+    opacity: 0.8;
+}
+
+
+
+/* ---------------------------------- */
+/* 2. CONTEÚDO PRINCIPAL (Perfil) */
+/* ---------------------------------- */
+
+.profile-container {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.profile-title {
+    color: var(--color-text-dark);
+    font-size: 2.5em;
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start; /* Alinha o cartão e a imagem ao topo */
+}
+
+/* Card do Formulário */
+.profile-card {
+    background-color: var(--color-card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    flex: 2; /* Ocupa mais espaço que a imagem */
+    min-width: 400px;
+}
+
+.card-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Formulário e Campos */
+.profile-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    width: 100px; /* Largura fixa para alinhar os labels */
+    font-weight: normal;
+    color: #333;
+    flex-shrink: 0; /* Impede que o label encolha */
+}
+
+.form-group input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: 1em;
+    min-width: 0; /* Permite que o input se ajuste */
+}
+
+.form-group input::placeholder {
+    color: var(--color-placeholder);
+    font-style: italic;
+}
+
+/* Mascote */
+.mascot-container {
+    flex: 1; /* Ocupa o restante do espaço */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 50px; /* Ajuste a altura visual conforme necessário */
+}
+
+.mascot-img {
+    max-width: 100%;
+    height: auto;
+    /* Ajuste de tamanho do mascote para corresponder ao visual */
+    width: 250px; 
+    max-height: 250px;
+}
+
+/* ---------------------------------- */
+/* 3. RESPONSIVIDADE */
+/* ---------------------------------- */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header-buttons {
+        margin-left: 0;
+        margin-top: 5px;
+    }
+
+    .content-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .profile-card {
+        min-width: auto;
+        width: 100%;
+    }
+
+    .form-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-group label {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .mascot-container {
+        padding-top: 30px;
+    }
+}
+
+/* Botão verde de login */
+.btn-login {
+    display: block;
+    width: 100%;
+    background-color: #2ecc71;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #27ae60;
+}
+
+/* Faixa azul inferior (rodapé) */
+.contact-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #004c70;
+    color: white;
+    padding: 25px 60px;
+    margin-top: 40px;
+}
+
+.contact-info p,
+.contact-form p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.contact-form form {
+    display: flex;
+    gap: 10px;
+}
+
+.contact-form input {
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    outline: none;
+}
+
+.contact-form button {
+    background-color: #2ecc71;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background-color: #27ae60;
+}

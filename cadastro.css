@@ -1,0 +1,185 @@
+:root {
+    --color-primary: #38b488; /* Verde principal para botões e links ativos */
+    --color-secondary: #008080; /* Azul-petróleo para o gradiente da navbar */
+    --color-gradient-start: #38b488; /* Verde claro */
+    --color-gradient-end: #008080; /* Verde escuro */
+    --color-text-dark: #333;
+    --color-text-light: #fff;
+    --color-background: #f8f8f8;
+    --color-card-background: #fff;
+    --color-border: #ccc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+    min-height: 100vh;
+}
+
+/* --- Navbar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: linear-gradient(to right, var(--color-gradient-start), var(--color-gradient-end));
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    color: var(--color-text-light);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.logo img {
+    width: 30px;
+    height: 30px;
+    margin-right: 8px;
+    /* Ajuste para logo com bordas arredondadas/fundo transparente */
+    background-color: var(--color-text-light); 
+    border-radius: 50%;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    flex-grow: 1; /* Permite que ocupe o espaço central */
+    margin-left: 50px; /* Espaço após o logo */
+}
+
+.nav-item {
+    color: var(--color-text-light);
+    text-decoration: none;
+    padding: 5px 15px;
+    font-weight: 500;
+    transition: color 0.3s;
+    border-bottom: 2px solid transparent; /* Para o efeito de sublinhado */
+}
+
+.nav-item:hover {
+    color: #e0e0e0;
+}
+
+.nav-item.active {
+    color: var(--color-text-light);
+    border-bottom: 2px solid var(--color-text-light); /* Sublinhado na página ativa */
+}
+
+
+/* --- Conteúdo Principal e Card de Cadastro --- */
+.content {
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.card-cadastro {
+    background-color: var(--color-card-background);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 550px; /* Largura conforme a imagem */
+}
+
+.card-title {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+/* --- Formulário --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-cadastro input[type="text"],
+.form-cadastro input[type="tel"],
+.form-cadastro select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-cadastro input:focus,
+.form-cadastro select:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 5px rgba(56, 180, 136, 0.3);
+}
+
+.form-cadastro select {
+    /* Estilo para garantir que o select se pareça com o input */
+    appearance: none; 
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px;
+}
+
+.btn-submit {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #2b8e6a;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 20px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: none; /* Oculta links de navegação em telas menores para simplificar */
+    }
+
+    .logo {
+        flex-grow: 1; /* Permite que o logo ocupe mais espaço */
+    }
+
+    .auth-buttons {
+        margin-top: 5px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .card-cadastro {
+        padding: 30px 20px;
+    }
+}
